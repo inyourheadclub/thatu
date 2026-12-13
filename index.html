@@ -92,6 +92,7 @@ small,.muted{color:#6E6E73;font-weight:300;font-size:13px}
 <div id="done" class="ok hide"></div>
 </div>
 
+<div class="card" style="border-color:#961C24"><h2>🔮 ลองในแอป ฟรี</h2><p style="margin:0 0 4px">ดูตัวอย่างใบดวงของคุณ + คอร์สบท 1–3 ฟรี + จองคลาสเสาร์ ในที่เดียว</p><a class="btn" href="/app/live.html?src=thatu">เปิดแอป เก่งและเฮงได้ →</a></div>
 <a class="btn btn2" id="lineBtn" href="https://lin.ee/5fIVjDN" target="_blank" rel="noopener">💬 ส่งผลเข้า LINE รับคำอ่านเต็ม</a>
 <p class="muted" style="text-align:center">กดแล้วข้อความผลจะถูกคัดลอกไว้ วางในแชต LINE ได้เลย</p>
 <button class="btn" style="background:#fff;color:#961C24;border:2px solid #961C24" onclick="share()">📤 แชร์ให้เพื่อนลองบ้าง</button>
@@ -131,7 +132,7 @@ function result(){
   Q.forEach((q,k)=>{ s[q[0]] += q[2] ? 6-ans[k] : ans[k]; });
   const p = {}; ORDER.forEach(t=> p[t] = Math.round((s[t]-4)/16*100));
   const top = ORDER.slice().sort((a,b)=>p[b]-p[a])[0], e = EL[top];
-  R = {nick:$('nick').value.trim(), el:top, scores:p};
+  R = {nick:$('nick').value.trim(), el:top, scores:p}; try{ localStorage.setItem('iyh_thatu', JSON.stringify({nick:R.nick, el:R.el, scores:p, at:Date.now()})); }catch(_){}
   $('rn').textContent = R.nick; $('rel').textContent = `${e.ic} ${e.n} · ${e.t}`; $('rdesc').textContent = e.d;
   $('bars').innerHTML = ORDER.map(t=>`<div class="bar"><span>${EL[t].ic} ${EL[t].n}<br><small>${EL[t].k}</small></span><i><b style="width:${p[t]}%"></b></i><em>${p[t]}</em></div>`).join('');
   $('rmis').innerHTML = `🎯 <b>ภารกิจแก้ดวง 30 วัน</b><br>${e.m}`;
